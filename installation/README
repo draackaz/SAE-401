@@ -1,1 +1,11 @@
+Instructions pour le bon déroulement de l'installation
+
+Prérequis : 
+
+Etre connecté à internet
+Se placer dans le dossier installation/
+
+Lancer le script "script_lancement.sh"
+
+Les installations se font automatiquement et les dockers sont persistants
 

@@ -1,0 +1,135 @@
+/*M!999999\- enable the sandbox mode */ 
+-- MariaDB dump 10.19  Distrib 10.6.25-MariaDB, for debian-linux-gnu (aarch64)
+--
+-- Host: localhost    Database: groupe1
+-- ------------------------------------------------------
+-- Server version	10.6.25-MariaDB-ubu2204
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+--
+-- Table structure for table `Coeur`
+--
+
+DROP TABLE IF EXISTS `Coeur`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `Coeur` (
+  `id` int(10) NOT NULL AUTO_INCREMENT,
+  `fumee` int(3) DEFAULT NULL,
+  `humidite` int(3) DEFAULT NULL,
+  `temperature` float DEFAULT NULL,
+  `mouvement` tinyint(1) DEFAULT NULL,
+  `vibration` tinyint(1) DEFAULT NULL,
+  `timestamp` date DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `Coeur`
+--
+
+LOCK TABLES `Coeur` WRITE;
+/*!40000 ALTER TABLE `Coeur` DISABLE KEYS */;
+/*!40000 ALTER TABLE `Coeur` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `Hall`
+--
+
+DROP TABLE IF EXISTS `Hall`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `Hall` (
+  `id` int(10) NOT NULL AUTO_INCREMENT,
+  `fumee` int(3) DEFAULT NULL,
+  `humidite` int(3) DEFAULT NULL,
+  `temperature` float DEFAULT NULL,
+  `timestamp` date DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `Hall`
+--
+
+LOCK TABLES `Hall` WRITE;
+/*!40000 ALTER TABLE `Hall` DISABLE KEYS */;
+/*!40000 ALTER TABLE `Hall` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `IT`
+--
+
+DROP TABLE IF EXISTS `IT`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `IT` (
+  `id` int(10) NOT NULL AUTO_INCREMENT,
+  `fumee` int(3) DEFAULT NULL,
+  `humidite` int(3) DEFAULT NULL,
+  `temperature` float DEFAULT NULL,
+  `mouvement` tinyint(1) DEFAULT NULL,
+  `timestamp` date DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `IT`
+--
+
+LOCK TABLES `IT` WRITE;
+/*!40000 ALTER TABLE `IT` DISABLE KEYS */;
+/*!40000 ALTER TABLE `IT` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `RFID`
+--
+
+DROP TABLE IF EXISTS `RFID`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `RFID` (
+  `id` varchar(20) NOT NULL,
+  `vert` tinyint(1) NOT NULL,
+  `jaune` tinyint(1) NOT NULL,
+  `rouge` tinyint(1) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `RFID`
+--
+
+LOCK TABLES `RFID` WRITE;
+/*!40000 ALTER TABLE `RFID` DISABLE KEYS */;
+INSERT INTO `RFID` VALUES ('0560A5E8D303E9',1,1,0),('63D3CA27',1,1,0),('83536D28',1,1,1),('B36D7113',1,1,1);
+/*!40000 ALTER TABLE `RFID` ENABLE KEYS */;
+UNLOCK TABLES;
+/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
+
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
+
+-- Dump completed on 2026-03-26 15:00:03
