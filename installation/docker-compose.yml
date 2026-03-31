@@ -18,6 +18,9 @@ services:
       - "1880:1880"
     volumes:
       - ./nodered/node_red_data:/data:rw
+    devices:
+      - "/dev/gpiomem:/dev/gpiomem"
+    privileged: true 
     restart: unless-stopped
   grafana:
     image: grafana/grafana

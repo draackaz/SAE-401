@@ -28,9 +28,9 @@ CREATE TABLE `Coeur` (
   `fumee` int(3) DEFAULT NULL,
   `humidite` int(3) DEFAULT NULL,
   `temperature` float DEFAULT NULL,
-  `mouvement` tinyint(1) DEFAULT NULL,
-  `vibration` tinyint(1) DEFAULT NULL,
-  `timestamp` date DEFAULT NULL,
+  `mouvement` varchar(50) DEFAULT NULL,
+  `vibration` varchar(50) DEFAULT NULL,
+  `timestamp` datetime DEFAULT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -56,7 +56,7 @@ CREATE TABLE `Hall` (
   `fumee` int(3) DEFAULT NULL,
   `humidite` int(3) DEFAULT NULL,
   `temperature` float DEFAULT NULL,
-  `timestamp` date DEFAULT NULL,
+  `timestamp` datetime DEFAULT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -82,8 +82,8 @@ CREATE TABLE `IT` (
   `fumee` int(3) DEFAULT NULL,
   `humidite` int(3) DEFAULT NULL,
   `temperature` float DEFAULT NULL,
-  `mouvement` tinyint(1) DEFAULT NULL,
-  `timestamp` date DEFAULT NULL,
+  `mouvement` varchar(50) DEFAULT NULL,
+  `timestamp` datetime DEFAULT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -119,7 +119,6 @@ CREATE TABLE `RFID` (
 
 LOCK TABLES `RFID` WRITE;
 /*!40000 ALTER TABLE `RFID` DISABLE KEYS */;
-INSERT INTO `RFID` VALUES ('0560A5E8D303E9',1,1,0),('63D3CA27',1,1,0),('83536D28',1,1,1),('B36D7113',1,1,1);
 /*!40000 ALTER TABLE `RFID` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
