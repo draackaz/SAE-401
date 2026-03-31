@@ -23,13 +23,13 @@ const int PIR_PIN = 14;
 // --- CONFIGURATION ---
 const char* ssid = "groupe1_sae401";
 const char* password = "groupe1sae401";
-const char* mqtt_server = "192.168.33.213";
+const char* mqtt_server = "192.168.33.117";
 
 WiFiClient esp;
 PubSubClient client(esp);
 
-const char* mqtt_user = "groupe1";
-const char* mqtt_mdp = "groupe1";
+const char* mqtt_user = "esp_coeur";
+const char* mqtt_mdp = "esp_coeur";
 
 void setup_wifi() {
   delay(10);
@@ -41,12 +41,14 @@ void setup_wifi() {
     Serial.print(".");
   }
   Serial.println("\nWiFi connecte !");
+  Serial.println("adresse ip: ");
+  Serial.println(WiFi.localIP());
 }
 
 void reconnect() {
   while (!client.connected()) {
     Serial.print("Tentative de connexion MQTT...");
-    if (client.connect("esp", mqtt_user, mqtt_mdp)) {
+    if (client.connect("esp8266_coeur", mqtt_user, mqtt_mdp)) {
       Serial.println("Connecte au Broker !");
     } else {
       Serial.print("Echec, code d'erreur = ");
@@ -86,12 +88,9 @@ void loop() {
 
 /*-------------------------------------------*/
 //capteur d'humidité
-  // read humidity
   float humi  = dht22.readHumidity();
-  // read temperature as Celsius
   float temp = dht22.readTemperature();
 
-  // check if any reads failed
   if (isnan(humi) || isnan(temp)) {
     Serial.println("Echec de lecture du capteur DHT22");
   } else {
@@ -142,10 +141,10 @@ void loop() {
   if (currentState != lastState) {
     if (currentState == LOW) {
       Serial.println("Statut : Capteur activé (Inclinaison/Humide)");
-      client.publish("coeur/vibr", "vibration détecté");
+      client.publish("coeur/vibr", "1");
     } else {
       Serial.println("Statut : Capteur au repos (Vertical/Sec)");
-      client.publish("coeur/vibr", "pas de vibration détecté");
+      client.publish("coeur/vibr", "0");
     }
     lastState = currentState;
   }
@@ -172,7 +171,6 @@ void loop() {
     Serial.println("");    
     uidString.toUpperCase();
     client.publish("coeur/RFID", uidString.c_str());
-
-  delay(2000);
   }
+  delay(2000);
 }

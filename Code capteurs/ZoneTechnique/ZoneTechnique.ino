@@ -23,13 +23,13 @@ const int PIR_PIN = 14;
 // --- CONFIGURATION ---
 const char* ssid = "groupe1_sae401";
 const char* password = "groupe1sae401";
-const char* mqtt_server = "192.168.33.213";
+const char* mqtt_server = "192.168.33.117";
 
 WiFiClient esp;
 PubSubClient client(esp);
 
-const char* mqtt_user = "groupe1";
-const char* mqtt_mdp = "groupe1";
+const char* mqtt_user = "esp_IT";
+const char* mqtt_mdp = "esp_IT";
 
 void setup_wifi() {
   delay(10);
@@ -46,7 +46,7 @@ void setup_wifi() {
 void reconnect() {
   while (!client.connected()) {
     Serial.print("Tentative de connexion MQTT...");
-    if (client.connect("esp", mqtt_user, mqtt_mdp)) {
+    if (client.connect("esp8266_IT", mqtt_user, mqtt_mdp)) {
       Serial.println("Connecte au Broker !");
     } else {
       Serial.print("Echec, code d'erreur = ");
@@ -158,7 +158,6 @@ void loop() {
     Serial.println("");    
     uidString.toUpperCase();
     client.publish("IT/RFID", uidString.c_str());
-
-  delay(2000);
   }
+  delay(2000);
 }

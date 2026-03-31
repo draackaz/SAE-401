@@ -23,13 +23,13 @@ const int PIR_PIN = 14;
 // --- CONFIGURATION ---
 const char* ssid = "groupe1_sae401";
 const char* password = "groupe1sae401";
-const char* mqtt_server = "192.168.33.213";
+const char* mqtt_server = "192.168.33.117";
 
 WiFiClient esp;
 PubSubClient client(esp);
 
-const char* mqtt_user = "groupe1";
-const char* mqtt_mdp = "groupe1";
+const char* mqtt_user = "esp_hall";
+const char* mqtt_mdp = "esp_hall";
 
 void setup_wifi() {
   delay(10);
@@ -41,12 +41,14 @@ void setup_wifi() {
     Serial.print(".");
   }
   Serial.println("\nWiFi connecte !");
+  Serial.println("adresse ip: ");
+  Serial.println(WiFi.localIP());
 }
 
 void reconnect() {
   while (!client.connected()) {
     Serial.print("Tentative de connexion MQTT...");
-    if (client.connect("esp", mqtt_user, mqtt_mdp)) {
+    if (client.connect("esp8266_hall", mqtt_user, mqtt_mdp)) {
       Serial.println("Connecte au Broker !");
     } else {
       Serial.print("Echec, code d'erreur = ");
@@ -65,17 +67,7 @@ void setup() {
   Wire.begin(4, 5);
   pinMode(PIN_TO_SENSOR, INPUT);
   pinMode(TILT_PIN, INPUT_PULLUP);
-  pinMode(PIR_PIN, INPUT); 
-/*
-  nfc.begin();
-  uint32_t versiondata = nfc.getFirmwareVersion();
-  if (!versiondata) {
-    Serial.println("PN532 non trouvé !");
-  } else {
-    Serial.println("NFC Elechouse Prêt !");
-    nfc.SAMConfig(); 
-  }
-*/
+  pinMode(PIR_PIN, INPUT);
 
   Serial.println("Systeme pret !");
 }
@@ -127,31 +119,5 @@ void loop() {
   Serial.println(gaz);
   client.publish("hall/fumee", gaz);
 
-  /*-------------------------------------------
-//capteur RFID
-  uint8_t success;
-  uint8_t uid[] = { 0, 0, 0, 0, 0, 0, 0 };
-  uint8_t uidLength;
-
-  success = nfc.readPassiveTargetID(PN532_MIFARE_ISO14443A, uid, &uidLength, 50);
-
-  if (success) {
-    Serial.print("NFC trouvé ! UID: ");
-    
-    // 1. Conversion de l'UID en String hexadécimale
-    String uidString = "";
-    for (uint8_t i=0; i < uidLength; i++) {
-      if (uid[i] < 0x10) uidString += "0";
-      uidString += String(uid[i], HEX);
-      Serial.print(uid[i], HEX);
-      Serial.print(" ");
-    }
-    Serial.println("");    
-    uidString.toUpperCase();
-    client.publish("hall/RFID", uidString.c_str());
-
-  
-  }
-  */
   delay(2000);
 }
