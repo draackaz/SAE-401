@@ -68,7 +68,15 @@ void setup() {
   pinMode(PIN_TO_SENSOR, INPUT);
   pinMode(TILT_PIN, INPUT_PULLUP);
   pinMode(PIR_PIN, INPUT);
-
+  nfc.begin();
+  uint32_t versiondata = nfc.getFirmwareVersion();
+  if (!versiondata) {
+    Serial.println("PN532 non trouvé !");
+  } else {
+    Serial.println("NFC Elechouse Prêt !");
+    nfc.SAMConfig(); 
+  }
+  
   Serial.println("Systeme pret !");
 }
 
@@ -80,12 +88,9 @@ void loop() {
 
 /*-------------------------------------------*/
 //capteur d'humidité
-  // read humidity
   float humi  = dht22.readHumidity();
-  // read temperature as Celsius
   float temp = dht22.readTemperature();
 
-  // check if any reads failed
   if (isnan(humi) || isnan(temp)) {
     Serial.println("Echec de lecture du capteur DHT22");
   } else {
@@ -119,5 +124,29 @@ void loop() {
   Serial.println(gaz);
   client.publish("hall/fumee", gaz);
 
+  /*-------------------------------------------*/
+//capteur RFID
+  uint8_t success;
+  uint8_t uid[] = { 0, 0, 0, 0, 0, 0, 0 };
+  uint8_t uidLength;
+
+  success = nfc.readPassiveTargetID(PN532_MIFARE_ISO14443A, uid, &uidLength, 50);
+
+  if (success) {
+    Serial.print("NFC trouvé ! UID: ");
+    
+    // Conversion de l'UID en String hexadécimale
+    String uidString = "";
+    for (uint8_t i=0; i < uidLength; i++) {
+      if (uid[i] < 0x10) uidString += "0";
+      uidString += String(uid[i], HEX);
+      Serial.print(uid[i], HEX);
+      Serial.print(" ");
+    }
+    Serial.println("");    
+    uidString.toUpperCase();
+    client.publish("IT/RFID", uidString.c_str());
+  }
+  
   delay(2000);
 }
