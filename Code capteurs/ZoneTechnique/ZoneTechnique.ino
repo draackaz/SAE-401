@@ -86,12 +86,9 @@ void loop() {
 
 /*-------------------------------------------*/
 //capteur d'humidité
-  // read humidity
   float humi  = dht22.readHumidity();
-  // read temperature as Celsius
   float temp = dht22.readTemperature();
 
-  // check if any reads failed
   if (isnan(humi) || isnan(temp)) {
     Serial.println("Echec de lecture du capteur DHT22");
   } else {
