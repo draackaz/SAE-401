@@ -9,7 +9,6 @@ Ci-dessous, vous pourrez trouver le plan du datacenter
 <img width="1111" height="648" alt="plan-datacenter" src="https://github.com/user-attachments/assets/825e8b98-7cb4-4d96-b4b7-e68643e71325" />
 
 
-
 Pour réaliser ce réseau, nous avons eu besoin d'utiliser le matériel suivant :
 - Borne Linksys
 - Câbles réseaux
@@ -31,7 +30,7 @@ Pour ce projet de groupe, nous avons suivi l'organisation de base du réseau qui
 <img width="890" height="648" alt="organisation-réseau" src="https://github.com/user-attachments/assets/ab1f2235-1fa8-45d1-8c37-7e22c2071c6a" />
 
 
-Autour des besoins de l'entreprise, nous avons du organiser la topologie de notre projet. Cette organisation nous a donc ammener implémenter un certain nombre de capteur selon les zones 
+Autour des besoins de l'entreprise, nous avons du organiser la topologie de notre broker MQTT. Cette organisation nous a donc ammener implémenter un certain nombre de capteur et de créer les topics adéquat selon les zones. 
 
 
 <img width="928" height="433" alt="arborescence-MQTT" src="https://github.com/user-attachments/assets/1ec770be-fc55-4e44-aaa2-d3fc49ad88b9" />
