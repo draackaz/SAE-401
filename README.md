@@ -9,11 +9,6 @@ Ci-dessous, vous pourrez trouver le plan du datacenter
 <img width="1111" height="648" alt="plan-datacenter" src="https://github.com/user-attachments/assets/825e8b98-7cb4-4d96-b4b7-e68643e71325" />
 
 
-Pour ce projet de groupe, nous avons suivi l'organisation de base du réseau qui nous a été fournis en début de projet et que vous pourrez retrouver ci-dessous. Il faut savoir que les raspberry nous ont permit de mettre en place des Docker pour nos services mais aussi pour faire nos test.  
-
-
-<img width="890" height="648" alt="organisation-réseau" src="https://github.com/user-attachments/assets/ab1f2235-1fa8-45d1-8c37-7e22c2071c6a" />
-
 
 Pour réaliser ce réseau, nous avons eu besoin d'utiliser le matériel suivant :
 - Borne Linksys
@@ -28,6 +23,12 @@ Pour réaliser ce réseau, nous avons eu besoin d'utiliser le matériel suivant 
 - 2 capteur RFID PN532
 - Un capteur de vibration "tilt" HW-483
 - 3 breadboard
+
+
+Pour ce projet de groupe, nous avons suivi l'organisation de base du réseau qui nous a été fournis en début de projet et que vous pourrez retrouver ci-dessous. Il faut savoir que les raspberry nous ont permit de mettre en place des Docker pour nos services mais aussi pour faire nos test.  
+
+
+<img width="890" height="648" alt="organisation-réseau" src="https://github.com/user-attachments/assets/ab1f2235-1fa8-45d1-8c37-7e22c2071c6a" />
 
 
 Autour des besoins de l'entreprise, nous avons du organiser la topologie de notre projet. Cette organisation nous a donc ammener implémenter un certain nombre de capteur selon les zones 
