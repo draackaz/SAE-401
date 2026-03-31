@@ -144,7 +144,7 @@ void loop() {
   if (success) {
     Serial.print("NFC trouvé ! UID: ");
     
-    // 1. Conversion de l'UID en String hexadécimale
+    //Conversion de l'UID en String hexadécimale
     String uidString = "";
     for (uint8_t i=0; i < uidLength; i++) {
       if (uid[i] < 0x10) uidString += "0";
