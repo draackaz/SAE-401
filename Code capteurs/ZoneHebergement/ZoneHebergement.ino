@@ -23,7 +23,7 @@ const int PIR_PIN = 14;
 // --- CONFIGURATION ---
 const char* ssid = "groupe1_sae401";
 const char* password = "groupe1sae401";
-const char* mqtt_server = "192.168.33.117";
+const char* mqtt_server = "192.168.33.106";
 
 WiFiClient esp;
 PubSubClient client(esp);
@@ -47,13 +47,19 @@ void setup_wifi() {
 
 void reconnect() {
   while (!client.connected()) {
-    Serial.print("Tentative de connexion MQTT...");
-    if (client.connect("esp8266_coeur", mqtt_user, mqtt_mdp)) {
-      Serial.println("Connecte au Broker !");
-    } else {
+    const char* willTopic = "coeur/status";
+    const char* willMessage = "offline";
+    bool willRetain = true;
+    int willQos = 1;
+
+    if (client.connect("esp8266_coeur", mqtt_user, mqtt_mdp, willTopic, willQos, willRetain, willMessage)) {
+      Serial.println("Connecté au Broker !");      
+      client.publish(willTopic, "online", true); 
+    } 
+    else {
       Serial.print("Echec, code d'erreur = ");
       Serial.print(client.state());
-      Serial.println(" Reessai dans 5 secondes");
+      Serial.println(" Réessai dans 5 secondes");
       delay(5000);
     }
   }
@@ -109,8 +115,8 @@ void loop() {
   String tempStr = String(temp);
   String humiStr = String(humi);
 
-  client.publish("coeur/temp", tempStr.c_str());
-  client.publish("coeur/humi", humiStr.c_str());
+  client.publish("coeur/temp", tempStr.c_str(), true);
+  client.publish("coeur/humi", humiStr.c_str(), true);
 
   /*--------------regarder borne vin car besoin de 5V-----------------------------*/
 //capteur qualité de l'air
@@ -122,7 +128,7 @@ void loop() {
   char gaz[10];
   snprintf(gaz, 10, "%d", sensorValue);
   Serial.println(gaz);
-  client.publish("coeur/fumee", gaz);
+  client.publish("coeur/fumee", gaz, true);
 
   /*--------------regarder borne vin car besoin de 5V-----------------------------*/
 //capteur de mouvement
@@ -130,9 +136,10 @@ void loop() {
   if (val == HIGH) {
     Serial.println(">>> MOUVEMENT DÉTECTÉ !");
     client.publish("coeur/mouv", "MOUVEMENT DÉTECTÉ !");
+    
   } else {
     Serial.println("RAS");
-    client.publish("coeur/mouv", "RAS");
+    client.publish("coeur/mouv", "RAS", true);
   }
 
   /*-------------------------------------------*/
@@ -141,10 +148,10 @@ void loop() {
   if (currentState != lastState) {
     if (currentState == LOW) {
       Serial.println("Statut : Capteur activé (Inclinaison/Humide)");
-      client.publish("coeur/vibr", "1");
+      client.publish("coeur/vibr", "1", true);
     } else {
       Serial.println("Statut : Capteur au repos (Vertical/Sec)");
-      client.publish("coeur/vibr", "0");
+      client.publish("coeur/vibr", "0", true);
     }
     lastState = currentState;
   }
@@ -160,7 +167,7 @@ void loop() {
   if (success) {
     Serial.print("NFC trouvé ! UID: ");
     
-    //Conversion de l'UID en String hexadécimale
+    // 1. Conversion de l'UID en String hexadécimale
     String uidString = "";
     for (uint8_t i=0; i < uidLength; i++) {
       if (uid[i] < 0x10) uidString += "0";
@@ -170,7 +177,7 @@ void loop() {
     }
     Serial.println("");    
     uidString.toUpperCase();
-    client.publish("coeur/RFID", uidString.c_str());
+    client.publish("coeur/RFID", uidString.c_str(), true);
   }
   delay(2000);
 }

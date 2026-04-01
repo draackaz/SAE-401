@@ -23,7 +23,7 @@ const int PIR_PIN = 14;
 // --- CONFIGURATION ---
 const char* ssid = "groupe1_sae401";
 const char* password = "groupe1sae401";
-const char* mqtt_server = "192.168.33.117";
+const char* mqtt_server = "192.168.33.106";
 
 WiFiClient esp;
 PubSubClient client(esp);
@@ -47,13 +47,19 @@ void setup_wifi() {
 
 void reconnect() {
   while (!client.connected()) {
-    Serial.print("Tentative de connexion MQTT...");
-    if (client.connect("esp8266_hall", mqtt_user, mqtt_mdp)) {
-      Serial.println("Connecte au Broker !");
-    } else {
+    const char* willTopic = "hall/status";
+    const char* willMessage = "offline";
+    bool willRetain = true;
+    int willQos = 1;
+
+    if (client.connect("esp8266_hall", mqtt_user, mqtt_mdp, willTopic, willQos, willRetain, willMessage)) {
+      Serial.println("Connecté au Broker !");      
+      client.publish(willTopic, "online", true); 
+    } 
+    else {
       Serial.print("Echec, code d'erreur = ");
       Serial.print(client.state());
-      Serial.println(" Reessai dans 5 secondes");
+      Serial.println(" Réessai dans 5 secondes");
       delay(5000);
     }
   }
@@ -68,15 +74,7 @@ void setup() {
   pinMode(PIN_TO_SENSOR, INPUT);
   pinMode(TILT_PIN, INPUT_PULLUP);
   pinMode(PIR_PIN, INPUT);
-  nfc.begin();
-  uint32_t versiondata = nfc.getFirmwareVersion();
-  if (!versiondata) {
-    Serial.println("PN532 non trouvé !");
-  } else {
-    Serial.println("NFC Elechouse Prêt !");
-    nfc.SAMConfig(); 
-  }
-  
+
   Serial.println("Systeme pret !");
 }
 
@@ -88,9 +86,12 @@ void loop() {
 
 /*-------------------------------------------*/
 //capteur d'humidité
+  // read humidity
   float humi  = dht22.readHumidity();
+  // read temperature as Celsius
   float temp = dht22.readTemperature();
 
+  // check if any reads failed
   if (isnan(humi) || isnan(temp)) {
     Serial.println("Echec de lecture du capteur DHT22");
   } else {
@@ -109,8 +110,8 @@ void loop() {
   String tempStr = String(temp);
   String humiStr = String(humi);
 
-  client.publish("hall/temp", tempStr.c_str());
-  client.publish("hall/humi", humiStr.c_str());
+  client.publish("hall/temp", tempStr.c_str(), true);
+  client.publish("hall/humi", humiStr.c_str(), true);
 
   /*--------------regarder borne vin car besoin de 5V-----------------------------*/
 //capteur qualité de l'air
@@ -122,31 +123,7 @@ void loop() {
   char gaz[10];
   snprintf(gaz, 10, "%d", sensorValue);
   Serial.println(gaz);
-  client.publish("hall/fumee", gaz);
+  client.publish("hall/fumee", gaz, true);
 
-  /*-------------------------------------------*/
-//capteur RFID
-  uint8_t success;
-  uint8_t uid[] = { 0, 0, 0, 0, 0, 0, 0 };
-  uint8_t uidLength;
-
-  success = nfc.readPassiveTargetID(PN532_MIFARE_ISO14443A, uid, &uidLength, 50);
-
-  if (success) {
-    Serial.print("NFC trouvé ! UID: ");
-    
-    // Conversion de l'UID en String hexadécimale
-    String uidString = "";
-    for (uint8_t i=0; i < uidLength; i++) {
-      if (uid[i] < 0x10) uidString += "0";
-      uidString += String(uid[i], HEX);
-      Serial.print(uid[i], HEX);
-      Serial.print(" ");
-    }
-    Serial.println("");    
-    uidString.toUpperCase();
-    client.publish("IT/RFID", uidString.c_str());
-  }
-  
   delay(2000);
 }

@@ -23,7 +23,7 @@ const int PIR_PIN = 14;
 // --- CONFIGURATION ---
 const char* ssid = "groupe1_sae401";
 const char* password = "groupe1sae401";
-const char* mqtt_server = "192.168.33.117";
+const char* mqtt_server = "192.168.33.106";
 
 WiFiClient esp;
 PubSubClient client(esp);
@@ -45,13 +45,18 @@ void setup_wifi() {
 
 void reconnect() {
   while (!client.connected()) {
-    Serial.print("Tentative de connexion MQTT...");
-    if (client.connect("esp8266_IT", mqtt_user, mqtt_mdp)) {
-      Serial.println("Connecte au Broker !");
+    const char* willTopic = "IT/status";
+    const char* willMessage = "offline";
+    bool willRetain = true;
+    int willQos = 1;
+
+    if (client.connect("esp8266_IT", mqtt_user, mqtt_mdp, willTopic, willQos, willRetain, willMessage)) {
+      Serial.println("Connecté au Broker !");
+      client.publish(willTopic, "online", true);
     } else {
       Serial.print("Echec, code d'erreur = ");
       Serial.print(client.state());
-      Serial.println(" Reessai dans 5 secondes");
+      Serial.println(" Réessai dans 5 secondes");
       delay(5000);
     }
   }
@@ -65,14 +70,14 @@ void setup() {
   Wire.begin(4, 5);
   pinMode(PIN_TO_SENSOR, INPUT);
   pinMode(TILT_PIN, INPUT_PULLUP);
-  pinMode(PIR_PIN, INPUT); 
+  pinMode(PIR_PIN, INPUT);
   nfc.begin();
   uint32_t versiondata = nfc.getFirmwareVersion();
   if (!versiondata) {
     Serial.println("PN532 non trouvé !");
   } else {
     Serial.println("NFC Elechouse Prêt !");
-    nfc.SAMConfig(); 
+    nfc.SAMConfig();
   }
 
   Serial.println("Systeme pret !");
@@ -84,11 +89,14 @@ void loop() {
   }
   client.loop();
 
-/*-------------------------------------------*/
-//capteur d'humidité
-  float humi  = dht22.readHumidity();
+  /*-------------------------------------------*/
+  //capteur d'humidité
+  // read humidity
+  float humi = dht22.readHumidity();
+  // read temperature as Celsius
   float temp = dht22.readTemperature();
 
+  // check if any reads failed
   if (isnan(humi) || isnan(temp)) {
     Serial.println("Echec de lecture du capteur DHT22");
   } else {
@@ -96,7 +104,7 @@ void loop() {
     Serial.print(humi);
     Serial.print("%");
 
-    Serial.print("  |  "); 
+    Serial.print("  |  ");
 
     Serial.print("Temperature: ");
     Serial.print(temp);
@@ -107,11 +115,11 @@ void loop() {
   String tempStr = String(temp);
   String humiStr = String(humi);
 
-  client.publish("IT/temp", tempStr.c_str());
-  client.publish("IT/humi", humiStr.c_str());
+  client.publish("IT/temp", tempStr.c_str(), true);
+  client.publish("IT/humi", humiStr.c_str(), true);
 
   /*--------------regarder borne vin car besoin de 5V-----------------------------*/
-//capteur qualité de l'air
+  //capteur qualité de l'air
   sensorValue = analogRead(A0);
   Serial.print("Qualité de l'air= ");
   Serial.println(sensorValue);
@@ -120,21 +128,21 @@ void loop() {
   char gaz[10];
   snprintf(gaz, 10, "%d", sensorValue);
   Serial.println(gaz);
-  client.publish("IT/fumee", gaz);
+  client.publish("IT/fumee", gaz, true);
 
   /*--------------regarder borne vin car besoin de 5V-----------------------------*/
-//capteur de mouvement
+  //capteur de mouvement
   int val = digitalRead(PIR_PIN);
   if (val == HIGH) {
     Serial.println(">>> MOUVEMENT DÉTECTÉ !");
-    client.publish("IT/mouv", "MOUVEMENT DÉTECTÉ !");
+    client.publish("IT/mouv", "MOUVEMENT DÉTECTÉ !", true);
   } else {
     Serial.println("RAS");
-    client.publish("IT/mouv", "RAS");
+    client.publish("IT/mouv", "RAS", true);
   }
 
   /*-------------------------------------------*/
-//capteur RFID
+  //capteur RFID
   uint8_t success;
   uint8_t uid[] = { 0, 0, 0, 0, 0, 0, 0 };
   uint8_t uidLength;
@@ -143,18 +151,18 @@ void loop() {
 
   if (success) {
     Serial.print("NFC trouvé ! UID: ");
-    
-    //Conversion de l'UID en String hexadécimale
+
+    // 1. Conversion de l'UID en String hexadécimale
     String uidString = "";
-    for (uint8_t i=0; i < uidLength; i++) {
+    for (uint8_t i = 0; i < uidLength; i++) {
       if (uid[i] < 0x10) uidString += "0";
       uidString += String(uid[i], HEX);
       Serial.print(uid[i], HEX);
       Serial.print(" ");
     }
-    Serial.println("");    
+    Serial.println("");
     uidString.toUpperCase();
-    client.publish("IT/RFID", uidString.c_str());
+    client.publish("IT/RFID", uidString.c_str(), true);
   }
   delay(2000);
 }
