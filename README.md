@@ -22,7 +22,7 @@ Pour réaliser ce réseau, nous avons eu besoin d'utiliser le matériel suivant 
 - Un capteur de vibration "tilt" HW-483
 - 3 breadboard
 
-Pour ce projet de groupe, nous avons suivi l'organisation de base du réseau qui nous a été fournie en début de projet et que vous pourrez retrouver ci-dessous. Il faut savoir que les Raspberry nous ont permis de mettre en place des Docker pour nos services mais aussi pour faire nos tests. Pour notre installation, nous avons mis de côté InfluxDB au profit de MariaDB.
+Pour ce projet de groupe, nous avons suivi l'organisation de base du réseau qui nous a été fournie en début de projet et que vous pourrez retrouver ci-dessous. Il faut savoir que les Raspberry nous ont permis de mettre en place des Docker pour nos services mais aussi pour faire nos tests. Pour notre installation, nous avons mis de côté InfluxDB au profit de MariaDB et avons utilisé Grafana pour notre dashboard.
 
 <img width="890" height="648" alt="organisation-réseau" src="https://github.com/user-attachments/assets/ab1f2235-1fa8-45d1-8c37-7e22c2071c6a" />
 
