@@ -1,11 +1,11 @@
 Instructions pour le bon déroulement de l'installation
 
 Prérequis : 
--Etre connecté à internet
--Se placer dans le dossier installation/
--Il faut que les ports 1880,1883,3000 et 3306 soient disponibles !
 
-Dézipper "mqtt.zip","nodered.zip", "mariadb.zip" et "grafana.zip"
+Etre connecté à internet
+Se placer dans le dossier installation/
+
+Dézipper "mqtt.zip","nodered.zip" et "grafana.zip"
 Lancer le script "script_lancement.sh"
 
 Les installations se font automatiquement et les dockers sont persistants
