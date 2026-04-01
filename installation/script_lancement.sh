@@ -23,11 +23,12 @@ until sudo docker exec mariadb mysqladmin ping -u"groupe1" -p"groupe1" --silent;
 done
 #connect to database
 #create database tables
-sudo docker exec -i mariadb mysql -u root -p"mypass" -e "CREATE DATABASE IF NOT EXISTS groupe1; GRANT ALL PRIVILEGES ON groupe1.* TO 'groupe1'@'%'; CREATE USER 'grafana' IDENTIFIED BY 'grafana'; GRANT SELECT ON groupe1.* TO 'grafana'@'%';"
+sudo docker exec -i mariadb mysql -u root -p"mypass" -e "CREATE DATABASE IF NOT EXISTS groupe1; CREATE DATABASE IF NOT EXISTS piece_virtuelle; GRANT ALL PRIVILEGES ON groupe1.* TO 'groupe1'@'%'; GRANT ALL PRIVILEGES ON piece_virtuelle.* TO 'groupe1'@'%'; CREATE USER IF NOT EXISTS 'grafana' IDENTIFIED BY 'grafana'; GRANT SELECT ON groupe1.* TO 'grafana'@'%';"
+sudo docker exec -i mariadb mysql -u root -p"mypass" -e "CREATE TABLE IF NOT EXISTS piece_virtuelle.RFID(id VARCHAR(50), jaune BOOLEAN, rouge BOOLEAN, PRIMARY KEY(id)); CREATE TABLE IF NOT EXISTS piece_virtuelle.piece(id INT AUTO_INCREMENT, fumee FLOAT(20), humidite FLOAT(20), temperature FLOAT(20), PRIMARY KEY(id));"
 #if save -> import it
 if [ -e save_database.sql ]
 then
-	sudo docker exec -i mariadb mysql -u groupe1 -p"groupe1" groupe1 < save_database.sql
+	sudo docker exec -i mariadb mysql -u root -p"mypass" groupe1 < save_database.sql
 	echo "Last save imported into the database"
 fi
 
