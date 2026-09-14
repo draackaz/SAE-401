@@ -1,4 +1,5 @@
 services:
+
   mqtt5:
     image: eclipse-mosquitto
     container_name: mqtt5
@@ -11,6 +12,7 @@ services:
       - ./mqtt/data:/mosquitto/data:rw
       - ./mqtt/log:/mosquitto/log:rw
     restart: unless-stopped
+    
   nodered:
     image: nodered/node-red
     container_name: mynodered
@@ -22,6 +24,7 @@ services:
       - "/dev/gpiomem:/dev/gpiomem"
     privileged: true 
     restart: unless-stopped
+    
   grafana:
     image: grafana/grafana
     container_name: grafana
@@ -43,6 +46,7 @@ services:
       - MARIADB_USER=groupe1
       - MARIADB_PASSWORD=groupe1
     restart: unless-stopped
+    
 volumes:
   config:
   data:
